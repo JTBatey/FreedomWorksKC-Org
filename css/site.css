@@ -33,7 +33,7 @@ Keep these scoped: headings on dark/colored sections retain their own palette. *
   --ink:#383838;
   --gutter:1vw;
   --max-width:1063px;
-  --header-height:232.68px}
+  --header-height:290px}
 * {
   box-sizing:border-box}
 html {
@@ -198,6 +198,29 @@ p:last-child {
 .section-inner {
   padding-top:var(--padding-top,0);
   padding-bottom:var(--padding-bottom,0)}
+.home-intro {
+  width:min(1120px,88vw);
+  margin:0 auto;
+  padding:clamp(48px,7vw,96px) 0}
+.home-intro-item {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);
+  gap:clamp(24px,5vw,64px);
+  padding:24px 0}
+.home-intro-item h2 {
+  text-align:right;
+  margin:0}
+.home-intro-item p {
+  font-weight:700;
+  margin:0}
+@media(max-width:767px) {
+  .home-intro-item {
+    grid-template-columns:1fr;
+    gap:12px;
+    padding:22px 0}
+  .home-intro-item h2 {
+    text-align:left}
+}
 .staff-group-photo {
   width:min(1063px,92vw);
   margin:0 auto}
@@ -900,6 +923,8 @@ h2 {
 .site-footer .block-image {
   --area:7/10/10/18 !important;
   --mobile-area:13/3/17/9 !important}
+.site-footer .block-image img {
+  filter:brightness(0) invert(1)}
 .site-footer p {
   margin:0;
   font-size:15.464px}
@@ -949,7 +974,7 @@ h2 {
   aspect-ratio:1}
 @media(max-width:767px) {
   :root {
-    --header-height:calc(12vw + min(51px,12.179vw))}
+    --header-height:calc(12vw + min(85px,21.79vw))}
   html {
     font-size:16px}
   body {
@@ -1046,3 +1071,11 @@ h2 {
   .goodwords-votd h2 {
     margin-bottom:16px}
 }
+/* Match the former header logo's width without distorting the artwork. */
+.brand img {
+  width:100%;
+  max-width:100%;
+  height:auto;
+  margin-inline:auto;
+  object-fit:contain;
+  filter:brightness(0) invert(1)}
